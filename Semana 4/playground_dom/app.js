@@ -19,8 +19,6 @@
    Este archivo se carga con defer: los elementos del HTML ya existen.
    ==================================================================== */
 
-console.log("Playground cargado:", document.title);
-
 
 /* ====================================================================
    DATOS · registro de acceso del laboratorio (semana 3)
@@ -36,6 +34,9 @@ const registro = " 2024101:entrada;2024102 : Entrada;2024103:ENTRADA;;2024104:en
    ==================================================================== */
 
 // 1. DevTools: cambia el texto del h1 desde app.js.
+if (typeof document === "undefined") {
+  console.warn("Este archivo requiere un navegador con DOM. Ábrelo desde la página HTML, por ejemplo con Live Server.");
+} else {
 {
   // TODO: document.querySelector("h1").textContent = "otro";
 }
@@ -58,12 +59,11 @@ console.log(ul.firstElementChild.textContent);
 {
   // TODO: imprime su hermano anterior, su hermano siguiente y su padre.
   // Pista: previousElementSibling, nextElementSibling, parentElement, closest("ul")
+  
   const activo=document.querySelector(".activo");
   console.log(activo.previousElementSibling.textContent);
 
   console.log(activo.nextElementSibling.textContent);
-
-  console.log(activo.parentElement.id);
 
   console.log(activo.closest("ul").tagName);
 
@@ -73,13 +73,12 @@ console.log(ul.firstElementChild.textContent);
 
   console.log(document.getElementById("nada"));
 
-  document.getElementById("nada").textContent;
-
   document.addEventListener("DOMContentLoaded",() => {});
   
   const caja=document.getElementById("caja");
   caja.textContent="<img src=x onerroralert(1)>";
   console.log(caja.innerHTML);
+  
 }
 
 
@@ -90,6 +89,7 @@ console.log(ul.firstElementChild.textContent);
 // 4. Predice antes de ejecutar (casos A a D de la diapositiva).
 {
   // TODO: pega aquí un caso, predice la salida y compárala con la consola.
+  
   //A
   const v=document.getElementsByTagName("li");
   const f=document.querySelectorAll("li");
@@ -110,12 +110,11 @@ console.log(ul.firstElementChild.textContent);
   */ 
 
   //C
-  const h=document.getElementsByTagName("hi");
-  console.log(h.nextElementSibling.tagName);
-  console.log(h.nextElementSibling.nodeType);
+  const h=document.getElementsByTagName("li");
+  console.log(h[0].nextElementSibling.tagName);
+  console.log(h[0].nextElementSibling.nodeType);
   /*
-  Tira TypeError y el getElementsByTagName regresa una colección, no un nodo suelto, así que h.nextElementSibling 
-  es undefined y al pedir .tagName revienta
+  getElementsByTagName regresa una colección, no un nodo suelto; se accede al primer elemento con h[0].
   */
 
   //D
@@ -129,15 +128,132 @@ console.log(ul.firstElementChild.textContent);
   Primero mete "<b>x</b>" como texto literal, así que no hay hijos (b = 0) 
   luego lo parsea como etiqueta HTML <b>, creando un hijo real, y al final imprime 0 1
   */ 
+ 
+
+  const lista=document.getElementById("lista");
+  const li=document.createElement("li");
+  li.textContent="Cuatro";
+  li.classList.add("nuevo");
+  lista.append(li);
+  console.log(lista.lastElementChild.outerHTML);
+  //<li class="nuevo">Cuatro</li>
+  lista.children[1].remove();
+  console.log(lista.children.length);
+  //3
+
+  //UN SOLO FRAGMENTO UNA SOLA INSERCION
+  const frag=document.createDocumentFragment();
+  ["a","b","c"].forEach((texto)=>{
+    const li=document.createElement("li");
+    li.textContent=texto;
+    frag.append(li);
+  });
+  document.getElementById("lista").append(frag);
+  console.log(document.querySelectorAll("#lista li").length); 
 }
 
 // 5. Taller: tres funciones que construyen.
 //    crearItem(texto, clase = "")   -> devuelve un <li> (no lo inserta)
+
+function crearItem(texto, clase = "") 
+{
+ const li=document.createElement("li");
+
+ li.textContent=texto;
+ if (clase) li.classList.add(clase);
+
+ return li;
+}
+document.getElementById("lista").append(crearItem("Hi","x"));
+
+
+
 //    llenarLista(lista, textos)     -> agrega un <li> por texto con un fragmento y devuelve cuántos agregó
+function llenarLista(lista, textos)
+{
+  const frag=document.createDocumentFragment();
+
+  textos.forEach((texto)=>
+  {
+    const li=document.createElement("li");
+    li.textContent=texto;
+    frag.append(li);
+  });
+  lista.append(frag);
+
+  return textos.length;
+}
+const ul=document.createElement("ul");
+const cantidad=llenarLista(ul,["a","b"]);
+console.log(cantidad);
+
 //    tablaDeNotas(alumnos)          -> devuelve una <table>; la fila con calif < 6 lleva la clase "reprueba"
+function tablaDeNotas(alumnos)
+{
+  const tabla = document.createElement("table");
+  const encabezados = document.createElement("tr");
+
+  ["Nombre", "Calificación"].forEach((texto) => {
+    const th = document.createElement("th");
+    th.textContent = texto;
+    encabezados.append(th);
+  });
+  tabla.append(encabezados);
+
+  alumnos.forEach((alumno) => {
+    const fila = document.createElement("tr");
+
+    if (alumno.calif < 6) {
+      fila.classList.add("reprueba");
+    }
+
+    const nombre = document.createElement("td");
+    nombre.textContent = alumno.nombre;
+
+    const calificacion = document.createElement("td");
+    calificacion.textContent = alumno.calif;
+
+    fila.append(nombre, calificacion);
+    tabla.append(fila);
+  });
+
+  return tabla;
+}
+const tabla = tablaDeNotas([
+  { nombre: "Ana", calif: 9 },
+  { nombre: "Beto", calif: 5 }
+]);
+console.log(tabla.rows.length);
+
+
+const a=document.getElementById("enlace");
+console.log(a.getAttribute("href"));
+//   https://example.com
+a.setAttribute("target","_blank");
+console.log(a.hasAttribute("target"));
+//true
+a.removeAttribute("target");
+console.log(a.hasAttribute("target"));
+//false
+console.log(a.id,a.href);
+//enlace https://example.com
+
+//EL ATRIBUTO ES LO ESCRITO LA PROPIEDAD LO ACTUAL
+const campo=document.getElementById("nombre");
+campo.value="Beto";
+console.log(campo.value,campo.getAttribute("value"));
+//Beto Ana
+const chk=document.getElementById("acepto");
+chk.checked=true;
+console.log(chk.checked,chk.hasAttribute("checked"));
+//true false
+
+
 //    Todo texto entra con textContent, nunca con innerHTML.
 {
   // TODO: function crearItem(texto, clase = "") { ... }
+
+
   // TODO: function llenarLista(lista, textos) { ... }
   // TODO: function tablaDeNotas(alumnos) { ... }
 
@@ -227,6 +343,8 @@ console.log(ul.firstElementChild.textContent);
    ==================================================================== */
 {
   // TODO
+}
+
 }
 
 
