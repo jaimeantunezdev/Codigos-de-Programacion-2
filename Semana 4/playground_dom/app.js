@@ -248,6 +248,57 @@ chk.checked=true;
 console.log(chk.checked,chk.hasAttribute("checked"));
 //true false
 
+const caja=document.getElementById("caja");
+caja.style.backgroundColor="tomato";
+console.log(caja.getAttribute("style"));
+//background-color: tomato;
+caja.dataset.usuarioId="42";
+console.log(caja.getAttribute("data-usuario-id"));
+//42
+console.log(typeof caja.dataset.usuarioId);
+//string
+caja.hidden=true; //oculta el elemento
+
+//QUE IMPRIME PREDICE EL CODIGO ANTES DE EJECUTAR
+//A
+const campos=document.getElementById("nombre");
+campos.value="Beto";
+console.log(campo.value,campos.getAttribute("value"));
+/**
+cambia el valor mostrado por la propiedad value a Beto.
+El atributo value sigue siendo Ana, porque cambiar value no modifica el atributo.
+Se imprime: Beto Ana
+ */
+
+//B
+const chks=document.getElementById("acepto");
+chks.checked=true;
+console.log(chks.checked,chks.hasAttribute("checked"));
+/* 
+Imprime true y después true o false, según si el HTML tenía el atributo "checked".
+La primera parte cambia el estado del checkbox, no el atributo del HTML.
+*/
+
+
+//C
+const cajass=document.getElementById("caja");
+cajass.classList.add("a","b");
+cajass.classList.remove("tarjeta");
+console.log(cajass.className);
+/*
+Imprime las clases de la caja: quedan las que ya tenía (menos "tarjeta")
+y también "a" y "b".
+*/
+
+//D
+const cajasss=document.getElementById("caja");
+console.log(cajasss.classList.toggle("x"),caja.classList.toggle("x"));
+/* 
+Como ambos nombres apuntan al mismo elemento, si "x" no estaba imprime
+true false: el primer toggle la agrega y el segundo la quita.
+ */
+
+
 
 //    Todo texto entra con textContent, nunca con innerHTML.
 {
@@ -271,6 +322,39 @@ console.log(chk.checked,chk.hasAttribute("checked"));
 // 6. Predice antes de ejecutar (casos A a D de la diapositiva).
 {
   // TODO: value contra getAttribute("value"), checked contra hasAttribute("checked"), toggle...
+  function alternarTema()
+  {
+    const oscuro = document.body.classList.toggle("oscuro");
+    console.log(oscuro);
+    return oscuro;
+  }
+  const botonTema = document.getElementById("tema");
+  if (botonTema) botonTema.addEventListener("click", alternarTema);
+
+  function mostrarOcultar(id)
+  {
+    const elemento = document.getElementById(id);
+    if (!elemento)
+    {
+      console.log(null);
+      return null;
+    }
+    console.log(elemento.hidden);
+    return elemento.hidden;
+  }
+  console.log(mostrarOcultar("caja"));
+  console.log(mostrarOcultar("nada"));
+  
+  function dato(id,clave,valor="n/d")
+  {
+    const elemento = document.getElementById(id);
+    if (!elemento) return null;
+
+    elemento.dataset[clave] = String(valor);
+    return elemento.dataset[clave];
+  }
+  console.log(dato("caja","usuarioId",42));
+  console.log(dato("caja","rol"));
 }
 
 // 7. Taller: tres funciones que cambian la página.
@@ -283,8 +367,24 @@ console.log(chk.checked,chk.hasAttribute("checked"));
   // TODO: function dato(id, clave, valor = "n/d") { ... }
 
   // Pruebas en la consola: alternarTema(), mostrarOcultar("caja"), dato("caja", "usuarioId", 42)
+  const btn=document.getElementById("btn");
+  const salida=document.getElementById("salida");
+  let clics=0;
+  btn.addEventListener("click",() =>{
+    clics++;
+    salida.textContent=`Clics: ${clics}`;
+  });
+  btn.click();
+  btn.click();
+  console.log(salida.textContent);
 }
 
+ /*
+  btn.addEventListener("click",saludar);
+  btn.addEventListener("click",() => {
+    saludar("Ana");
+  });
+  */
 
 /* ====================================================================
    JUEVES 26 · Eventos
