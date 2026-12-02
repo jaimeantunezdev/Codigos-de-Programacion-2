@@ -328,8 +328,8 @@ true false: el primer toggle la agrega y el segundo la quita.
     console.log(oscuro);
     return oscuro;
   }
-  const botonTema = document.getElementById("tema");
-  if (botonTema) botonTema.addEventListener("click", alternarTema);
+ const botonTema = document.getElementById("tema");
+ if (botonTema) botonTema.addEventListener("click", alternarTema);
 
   function mostrarOcultar(id)
   {
@@ -393,7 +393,70 @@ true false: el primer toggle la agrega y el segundo la quita.
 // 8. Predice antes de ejecutar (casos A a D de la diapositiva). Usa btn y lista.
 {
   // TODO: comprueba la trampa de los paréntesis y el burbujeo.
+  const lista=document.getElementById("lista");
+  lista.addEventListener("click",(e) =>{
+    const li=e.target.closest("li");
+    if(!li) return;
+    li.classList.toggle("activo");
+  });
+  lista.children[0].click();//click en uno
+  const nuevo=document.createElement("li");
+  lista.append(nuevo);
+  nuevo.click(); //creado despues
+  console.log(lista.querySelectorAll(".activo").length);
+  //3
+//¿QUE IMPRIME? PREDICE EL CODIGO ANTES DE EJECUTAR
+//A
+let n=0;
+const sube=()=>{n++};
+btn.addEventListener("click",sube);
+btn.click(); btn.click();
+console.log(n);
+// Se registra sube como manejador; se ejecuta con cada clic e incrementa n.
+// Imprime 2, porque se realizaron dos clics.
+
+
+
+
+
+//B
+let m=0;
+const sube2=()=>{m++};
+btn.addEventListener("click",sube2());
+btn.click(); btn.click();
+console.log(m);
+// sube2() se ejecuta inmediatamente y aumenta m; devuelve undefined.
+// Imprime 1: los clics siguientes no tienen una función asociada.
+
+
+
+
+//C
+lista.addEventListener("click",(e) =>{
+e.target.closest("li").classList.toggle("activo");
+});
+lista.children[1].click();
+console.log(lista.querySelector(".activo"));
+// El listener alterna "activo" en el li del clic; el evento también burbujea.
+// Simula un clic en el segundo li y muestra el primer elemento activo, o null.
+
+
+
+
+//D
+document.addEventListener("click",() =>
+console.log("documento"));
+lista.addEventListener("click",() =>
+console.log("lista"));
+lista.children[0].click();
+// El clic en el li burbujea hacia lista y luego hacia document.
+
+
+
+
+
 }
+
 
 // 9. Taller: contador, tema y detalle (zona "Contador, tema y detalle").
 //    ids: menos, mas, num  |  tema  |  det, detalle
@@ -404,6 +467,43 @@ true false: el primer toggle la agrega y el segundo la quita.
 {
   // TODO: let n = 0;
   // TODO: document.getElementById("mas").addEventListener("click", ...);
+  //CONTADOR
+  document.getElementById("mas").addEventListener("click", () => {
+  let n = parseInt(document.getElementById("num").textContent);
+  n++;
+  document.getElementById("num").textContent = n;
+  });
+  document.getElementById("menos").addEventListener("click", () => {
+  let n = parseInt(document.getElementById("num").textContent);
+  if (n > 0) 
+  {
+    n--;
+  }
+  else
+  {
+    alert("El contador no puede ser menor a 0");
+  }
+  document.getElementById("num").textContent = n;
+  });  
+
+
+/*TEMA
+  function alternarTema()
+  {
+    const oscuro = document.body.classList.toggle("oscuro");
+    console.log(oscuro);
+    return oscuro;
+  }
+ const botonTema = document.getElementById("tema");
+ if (botonTema) botonTema.addEventListener("click", alternarTema);
+ */
+  
+ //DETALLE
+  document.getElementById("det").addEventListener("click", () => {
+    const detalle = document.getElementById("detalle");
+    detalle.hidden = !detalle.hidden;
+    document.getElementById("det").textContent = detalle.hidden ? "Mostrar" : "Ocultar";
+  });
 }
 
 // 10. Delegación: un solo escuchador en la lista de la página base.
