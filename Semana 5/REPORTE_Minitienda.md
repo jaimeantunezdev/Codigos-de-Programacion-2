@@ -17,9 +17,7 @@
 | **Nombre 2** | Jaime Jesus Antúnez Sanchez |
 | **Matrícula 2** | 33616 |
 | **Fecha de entrega** | Viernes 4 de diciembre de 2026 |
-| **Repositoriso de GitHub** | https://github.com/aleramireztor19-commits    https://github.com/jaimeantunezdev |
-
-> **Nota:** Antes de entregar, reemplacen el texto entre corchetes y agreguen las capturas en la carpeta `capturas/` o ajusten las rutas de las imágenes.
+| **Repositorios de GitHub** | https://github.com/aleramireztor19-commits    https://github.com/jaimeantunezdev |
 
 ---
 
@@ -300,9 +298,7 @@ function resumenPorCategoria(carrito) {
   return filas;
 }
 ```
-
-**Captura de pantalla:**  
-![Resumen por categoría](capturas/11-resumen-categoria.png)
+En capturas anteriores ya se hizo una demostración acerca del funcionamiento de ésta función.
 
 ### 2.7 Funcionalidad adicional: cambio de tema claro/oscuro
 
@@ -366,8 +362,6 @@ function alternarTema() {
 | 14 | Resumen por categoría | Agregar productos de distintas categorías | La tabla muestra categoría, unidades y subtotal; la suma coincide | [Completar] | ⬜ |
 | 15 | Consola sin errores | Abrir F12 durante toda la demostración | No aparecen errores en la consola | [Completar] | ⬜ |
 
-> **Sugerencia:** Marquen con ✅ los casos que pasen y agreguen una captura o nota breve en “Resultado obtenido”.
-
 ---
 
 ## e) Conclusión breve
@@ -380,30 +374,50 @@ function alternarTema() {
 
 **Aprendizajes del proyecto:**
 
-- [Completar: por ejemplo, manejo del DOM, delegación de eventos, validación, organización del código.]
-- [Completar]
-- [Completar]
-
----
-
-## Checklist antes de entregar
-
-- [ ] El repositorio contiene `index.html`, `estilos.css`, `app.js` y este reporte.
-- [ ] `app.js` inicia con `"use strict"` y el script se carga con `defer`.
-- [ ] No hay variables globales innecesarias; todo está dentro de `iniciar()`.
-- [ ] No se usa `innerHTML`.
-- [ ] Hay al menos 8 productos y 3 categorías.
-- [ ] La búsqueda usa `input` y `filtrarProductos()` normaliza con `trim`, `toLowerCase` e `includes`.
-- [ ] Agregar/Quitar usa delegación con un solo escuchador.
-- [ ] No se permite pasar del stock.
-- [ ] `calcularTotal(carrito, descuento = 0)` devuelve un número.
-- [ ] `descuentoPorCupon()` usa `switch` con 3 cupones y `default`.
-- [ ] El código de pedido usa `do...while`, `Math.random` y formato `PED-0000`.
-- [ ] El carrito se vacía con `while`.
-- [ ] El resumen por categoría usa ciclos anidados y tabla con `createElement`.
-- [ ] Los mensajes usan clases `ok` y `error` con `classList`.
-- [ ] La consola no muestra errores con Live Server.
-- [ ] Se agregaron capturas reales en la carpeta `capturas/`.
-- [ ] Se completó la tabla de pruebas con resultados obtenidos.
-- [ ] Se completó la conclusión.
-- [ ] El enlace del repositorio de GitHub está en la portada.
+Qué aprendímos al programar este proyecto?:
+1. Manejo del DOM
+• Crear elementos sin HTML en texto. crearElemento() usa createElement, className y textContent. Enseña que el DOM es un árbol de nodos que se construye pieza por pieza.
+• DocumentFragment. El catálogo o el carrito se arma fuera del documento y se inserta de una sola vez, lo que reduce los reflujos del navegador.
+• Seguridad. Usar siempre textContent en lugar de innerHTML evita la inyección de HTML/XSS. Es un hábito profesional importante.
+• Limpiar contenedores con un while (firstChild) remove().
+• Mostrar u ocultar con el atributo hidden (sinResultados.hidden, carritoVacio.hidden).
+• classList (add, remove, toggle) para estados visuales como ok, error, stock-bajo y Oscuro.
+• data-* y dataset. Los botones guardan su acción y su id en el propio HTML.
+• Tablas dinámicas con thead, tbody y tfoot en dibujarResumen().
+2. Delegación de eventos
+• Un solo escuchador en #tienda atiende todos los botones Agregar y Quitar. Los botones se destruyen y se recrean en cada dibujado, así que poner un listener en cada uno sería frágil y costoso.
+• evento.target.closest("button[data-accion]") encuentra el botón aunque el clic caiga en un hijo. Si no hay botón con data-accion, la función sale con return. Por eso los otros botones (cupón, finalizar, tema) no interfieren.
+• dataset.id siempre es texto. Hay que convertirlo con Number(), porque "3" === 3 es false. Es un error muy típico de principiantes.
+• Otros eventos: input para la búsqueda en vivo, change para el selector y keydown con preventDefault() para Enter en el cupón.
+3. Validación
+Aquí hay sobre todo validación de reglas de negocio:
+• Stock máximo por producto.
+• Carrito vacío al finalizar.
+• Cupón vacío y cupón inválido.
+• Producto inexistente o que no está en el carrito.
+También se practica la normalización de entradas antes de comparar: trim(), toUpperCase() en los cupones, y normalize("NFD") más una regex para quitar acentos en la búsqueda ("cafe" encuentra "Café").
+Otro aprendizaje es el patrón de retorno temprano (guard clauses): se valida, se muestra el error y se hace return, en lugar de anidar if dentro de if.
+4. Organización del código
+• Encapsulación. Todo vive dentro de iniciar(), así que no hay variables globales. Es el principio de los closures y los módulos.
+• Secciones claras: datos, elementos, utilidades, lógica, eventos y arranque.
+• Funciones pequeñas con una sola responsabilidad. Por ejemplo, crearTarjeta solo construye una tarjeta y calcularSubtotal solo calcula.
+• Funciones puras frente a funciones con efectos. filtrarProductos, calcularTotal y resumenPorCategoria reciben datos y devuelven datos, sin tocar el DOM, por lo que son fáciles de probar. Las funciones dibujar* sí modifican el DOM.
+• Un "orquestador": refrescarCarrito() llama a dibujar carrito, contador y resumen, para que no se olvide actualizar algo.
+• "use strict" y nombres descriptivos.
+5. Estado y renderizado
+Este es quizás el aprendizaje más valioso. Las variables carrito, descuentoActual y ultimoResumen son el estado, y la pantalla se vuelve a dibujar a partir de él. Primero se modifican los datos y después se refresca la vista. Es la misma idea en la que se basan React y Vue.
+El orden de operaciones importa. En finalizarPedido() se guarda ultimoResumen y se reinicia el descuento antes de vaciar el carrito, para que el redibujado muestre lo correcto.
+6. Lógica y estructuras de datos
+• Métodos de arreglos: filter, find, findIndex, map, reduce, splice, includes y sort con localeCompare("es").
+• Set más spread para obtener categorías únicas.
+• Objetos y composición: { producto, cantidad } en cada línea del carrito.
+• switch para los cupones y do...while para generar un código que no se repita (con padStart).
+• Parámetros por defecto y operador ternario.
+• Aritmética con decimales. redondear() con toFixed enseña que en JavaScript 0.1 + 0.2 !== 0.3.
+7. Robustez
+El tema oscuro usa localStorage dentro de try/catch, porque el navegador puede bloquearlo. También se usan aria-pressed y title para accesibilidad.
+Cosas que el código deja abiertas (también enseñan)
+• El stock no baja al finalizar un pedido.
+• El descuento sigue activo si se vacía el carrito quitando productos uno por uno.
+• Algunas funciones usan parámetros con el mismo nombre que variables externas (productos, carrito). Es intencional, porque las hace puras, pero puede confundir.
+• No se practican pruebas, módulos ni persistencia del carrito.
