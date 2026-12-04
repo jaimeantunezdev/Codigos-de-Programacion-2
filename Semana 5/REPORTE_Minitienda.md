@@ -298,7 +298,9 @@ function resumenPorCategoria(carrito) {
   return filas;
 }
 ```
-En capturas anteriores ya se hizo una demostración acerca del funcionamiento de ésta función.
+**Captura de pantalla:**  
+![Resumen por categoría con código](capturas/11-resumen-por-categoria.png)  
+
 
 ### 2.7 Funcionalidad adicional: cambio de tema claro/oscuro
 

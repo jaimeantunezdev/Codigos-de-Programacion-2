@@ -234,8 +234,6 @@ body.Oscuro .tema-icono::before {
 
 .carrito-panel {
   grid-area: carrito;
-  position: sticky;
-  top: 20px;
 }
 
 .resumen-panel {
@@ -686,10 +684,6 @@ body.Oscuro .tema-icono::before {
       "catalogo"
       "carrito"
       "resumen";
-  }
-
-  .carrito-panel {
-    position: static;
   }
 
   .cabecera {
