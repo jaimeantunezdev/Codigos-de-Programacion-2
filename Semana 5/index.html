@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mini-tienda de abarrotes hecha con HTML, CSS y JavaScript puros para el proyecto final de Programación 2.">
+  <title>Abarrotes La Esquina · Mini-tienda</title>
+  <link rel="stylesheet" href="estilos.css">
+  <!-- defer: el script corre cuando el HTML ya terminó de cargarse -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="cabecera-texto">
+      <p class="sello">Proyecto final · Programación 2</p>
+      <h1>Abarrotes La Esquina</h1>
+      <p class="subtitulo">
+        Compra lo básico del día: despensa, bebidas, botanas y limpieza.
+        Todo funciona en el navegador, sin internet y sin librerías.
+      </p>
+    </div>
+    <div class="cabecera-lateral">
+      <button id="tema" class="btn-tema" type="button" aria-pressed="false" title="Cambiar a modo oscuro">
+        <span class="tema-icono" aria-hidden="true"></span>
+        <span class="tema-texto">Modo oscuro</span>
+      </button>
+      <div class="cabecera-datos" aria-label="Datos de la tienda">
+        <p><strong>12</strong> productos</p>
+        <p><strong>6</strong> categorías</p>
+        <p><strong>3</strong> cupones</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="tienda" class="tienda">
+
+    <!-- ============================ CATÁLOGO ============================ -->
+    <section class="panel catalogo-panel" aria-labelledby="titulo-catalogo">
+      <div class="panel-cabecera">
+        <div>
+          <h2 id="titulo-catalogo">Catálogo</h2>
+          <p class="nota">Busca por nombre o elige una categoría.</p>
+        </div>
+        <span id="conteo-catalogo" class="conteo">12 de 12 productos</span>
+      </div>
+
+      <div class="controles">
+        <label class="campo campo-busqueda" for="busqueda">
+          <span>Buscar producto</span>
+          <input id="busqueda" type="search" placeholder="Ej. café, arroz, jabón..." autocomplete="off">
+        </label>
+
+        <label class="campo campo-categoria" for="categoria">
+          <span>Categoría</span>
+          <select id="categoria">
+            <option value="todas">Todas las categorías</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="sin-resultados" class="sin-resultados" hidden>
+        No se encontraron productos con esa búsqueda. Prueba con otra palabra o categoría.
+      </p>
+
+      <div id="catalogo" class="grid-productos"></div>
+    </section>
+
+    <!-- ============================= CARRITO ============================ -->
+    <aside class="panel carrito-panel" aria-labelledby="titulo-carrito">
+      <div class="panel-cabecera">
+        <h2 id="titulo-carrito">Mi carrito</h2>
+        <span id="contador-carrito" class="contador-carrito">0 artículos</span>
+      </div>
+
+      <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+
+      <p id="carrito-vacio" class="carrito-vacio">
+        Tu carrito está vacío. Agrega un producto del catálogo para comenzar.
+      </p>
+
+      <ul id="carrito" class="lineas" aria-label="Productos en el carrito"></ul>
+
+      <div class="totales" aria-label="Totales del pedido">
+        <div class="total-fila">
+          <span>Subtotal</span>
+          <span id="subtotal">$0.00</span>
+        </div>
+        <div class="total-fila">
+          <span id="etiqueta-descuento">Descuento</span>
+          <span id="descuento">-$0.00</span>
+        </div>
+        <div class="total-fila total-fuerte">
+          <span>Total</span>
+          <span id="total">$0.00</span>
+        </div>
+      </div>
+
+      <div class="cupon">
+        <label for="cupon">Cupón de descuento</label>
+        <div class="cupon-fila">
+          <input id="cupon" type="text" placeholder="Escribe tu cupón" autocomplete="off">
+          <button id="aplicar-cupon" class="btn btn-secundario" type="button">Aplicar</button>
+        </div>
+        <details class="ayuda-cupon">
+          <summary>Cupones de prueba</summary>
+          <ul>
+            <li><code>BIENVENIDO10</code> · 10%</li>
+            <li><code>PROGRAMACION15</code> · 15%</li>
+            <li><code>MINITIENDA20</code> · 20%</li>
+          </ul>
+        </details>
+      </div>
+
+      <button id="finalizar" class="btn btn-principal" type="button">Finalizar pedido</button>
+      <p id="codigo-pedido" class="codigo-pedido" hidden></p>
+    </aside>
+
+    <!-- ====================== RESUMEN POR CATEGORÍA ===================== -->
+    <section class="panel resumen-panel" aria-labelledby="titulo-resumen">
+      <div class="panel-cabecera">
+        <div>
+          <h2 id="titulo-resumen">Resumen por categoría</h2>
+          <p id="resumen-nota" class="nota">Agrega productos para ver el resumen del pedido.</p>
+        </div>
+      </div>
+      <div id="resumen" class="tabla-resumen"></div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <p>HTML, CSS y JavaScript puros · Sin librerías · Sin conexión a internet</p>
+    <p>Proyecto final de Programación 2 · Abarrotes La Esquina</p>
+  </footer>
+
+</body>
+</html>
